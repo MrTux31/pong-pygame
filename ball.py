@@ -13,9 +13,20 @@ class Ball(pygame.sprite.Sprite):
     
     def send_back(self, 
                   paddle : pygame.sprite.Sprite):
-            self.x_speed *= 1.03* -1 
+            self.x_speed *= 1.05* -1 
             difference = self.rect.centery - paddle.rect.centery #Computing where the ball touched
-            self.y_speed = difference * 0.1
+            self.y_speed = (difference * 0.25)
+            
+            if self.x_speed > 0: #Going right
+                self.rect.left = paddle.rect.right
+            else: #Going left
+                self.rect.right = paddle.rect.left            
+            print(f"Y speed = {self.y_speed}")
+            print(f"Difference : {difference}")
+            print(f"Center y raquette : {paddle.rect.centery}")
+            print(f"Center y ball : {self.rect.centery}")
+
+            
    
                         
     def bounce(self,paddle_group : pygame.sprite.Group):
@@ -34,8 +45,8 @@ class Ball(pygame.sprite.Sprite):
         shifting_x_per_steps = self.x_speed/steps
         shifting_y_per_steps = self.y_speed/steps
         
-        print(f"x speed : {self.x_speed}")
-        print(f"y speed : {self.y_speed}")
+        # print(f"x speed : {self.x_speed}")
+        # print(f"y speed : {self.y_speed}")
         
         for steps in range(steps):
             #Adding the speed
@@ -49,12 +60,10 @@ class Ball(pygame.sprite.Sprite):
                 
                 #Ball comming from left
                 if self.x_speed < 0:
-                    self.rect.left = paddle.rect.right
                     self.send_back(paddle)
                     
                 #Ball comming from left
                 elif self.x_speed > 0:
-                    self.rect.right = paddle.rect.left
                     self.send_back(paddle) 
 
                 #Collision found, can end substep
